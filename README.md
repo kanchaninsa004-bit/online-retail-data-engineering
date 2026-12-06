@@ -48,3 +48,8 @@ python src/r8_enrichment.py
 python src/r9_customer_analytics.py
 python src/r10_sql_load.py
 python src/r11_final_validation.py
+
+##Testing
+
+Run the project tests:
+python -m pytest tests/ -v
