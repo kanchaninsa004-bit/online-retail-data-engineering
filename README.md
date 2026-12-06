@@ -42,14 +42,38 @@ dataset.
 - Database Integrity: OK
 
 ## Execution
-Run individual scripts from the project root:
 
+Run the data pipeline scripts sequentially from the project root.
+
+### Prerequisites
+- Python 3.11+
+- Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+- Place the Online Retail II dataset at:
+  `data/raw/online_retail_II.csv`
+- Ensure reference CSV files are available in `data/reference/`.
+
+### Run Pipeline
+
+```bash
+python src/r4_non_product.py
+python src/r5_clean.py
+python src/r6_transform.py
+python src/r7_audit.py
 python src/r8_enrichment.py
 python src/r9_customer_analytics.py
 python src/r10_sql_load.py
 python src/r11_final_validation.py
+```
 
-## Testing
+### Run Automated Tests
 
-Run the project tests:
+```bash
 python -m pytest tests/ -v
+```
+
+The GitHub Actions workflow automatically downloads the Online Retail II dataset, prepares the CSV, runs the R4–R8 pipeline, and executes the automated tests.

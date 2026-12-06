@@ -67,40 +67,52 @@ The following pipeline stages were implemented:
 
 ## 5. Data Cleaning Results
 
-The cleaning process identified and removed
-duplicate and invalid records.
+The R5 cleaning stage processed 1,061,585 product records from R4.
+
+The cleaning process removed exact duplicate rows and records with non-positive quantities or prices.
 
 | Metric | Result |
 |---|---:|
+| Input product records | 1,061,585 |
+| Exact duplicate records removed | 34,223 |
+| Invalid quantity/price records removed | 23,924 |
 | Final cleaned records | 1,003,438 |
-| Duplicate records removed | 34,223 |
-| Invalid records removed | 23,924 |
-| Missing Customer IDs | 226,839 |
+| Missing Customer IDs retained | 226,839 |
 
-After cleaning, the processed dataset was saved to:
+Missing Customer IDs were retained during cleaning.
 
-data/processed/retail_r5_clean.csv
+Output file:
+
+`data/processed/retail_r5_clean.csv`
 
 ---
 
 ## 6. Data Transformation Results
 
-The transformation stage separated valid sales,
-returns and invalid price records.
+The R6 transformation stage generated separate sales, returns and invalid-price datasets.
 
 | Metric | Result |
 |---|---:|
 | Valid sales records | 1,003,438 |
 | Return records | 21,325 |
 | Invalid price records | 5,992 |
-| Missing Customer IDs | 226,839 |
+| Missing Customer IDs in sales | 226,839 |
+
+Classification rules:
+
+- Sales: Quantity > 0 and Price > 0
+- Returns: Quantity < 0
+- Invalid price records: Price <= 0
+
+Note: Returns and invalid-price records are generated using independent filters. These categories may overlap and should not be added together to calculate a total record count.
 
 ---
 
 ## 7. Data Quality Audit
 
-The audit process checked duplicate records,
-sales quantities, prices, dates and customer IDs.
+The R7 audit checked duplicate records across the sales, returns and invalid datasets.
+
+Sales-specific validation included quantity, price, invoice date and customer ID checks.
 
 ### Validation Results
 
@@ -108,17 +120,21 @@ sales quantities, prices, dates and customer IDs.
 |---|---:|
 | Sales duplicates | 0 |
 | Returns duplicates | 0 |
-| Invalid duplicates | 0 |
-| Non-positive quantities | 0 |
-| Non-positive prices | 0 |
-| Invalid dates | 0 |
-| Missing Customer IDs | 226,839 |
+| Invalid records duplicates | 0 |
+| Non-positive sales quantities | 0 |
+| Non-positive sales prices | 0 |
+| Invalid sales dates | 0 |
+| Missing Customer IDs in sales | 226,839 |
 
 Total Sales Revenue (GBP):
 
-19,657,410.92
+`19,657,410.92`
 
----
+Revenue was calculated using:
+
+`Quantity × Price`
+
+The R7 data quality audit completed successfully.
 
 ## 8. Data Enrichment Results
 
